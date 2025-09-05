@@ -1,0 +1,36 @@
+services:
+  template-dev:
+    build:
+      context: ../../
+      dockerfile: apps/template/Dockerfile.dev
+    image: template-image-dev:latest
+    container_name: template-container-dev
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=development
+    restart: always
+
+  template-stage:
+    build:
+      context: ../../
+      dockerfile: apps/template/Dockerfile.stage
+    image: template-image-stage:latest
+    container_name: template-container-stage
+    ports:
+      - "3004:3000"
+    environment:
+      - NODE_ENV=stage
+    restart: always
+
+  template-prod:
+    build:
+      context: ../../
+      dockerfile: apps/template/Dockerfile.prod
+    image: template-image-prod:latest
+    container_name: template-container-prod
+    ports:
+      - "3005:3000"
+    environment:
+      - NODE_ENV=production
+    restart: always

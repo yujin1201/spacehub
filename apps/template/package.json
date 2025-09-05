@@ -1,0 +1,47 @@
+{
+  "name": "template",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack --port 8000",
+    "dev:template": "APP_ENV=development next dev -p 3000",
+    "stage:template": "APP_ENV=stage next dev -p 3001",
+    "prod:template": "APP_ENV=production next dev -p 3002",
+    "build": "next build",
+    "build:template:dev": "APP_ENV=development next build",
+    "build:template:stage": "APP_ENV=stage next build",
+    "build:template:prod": "APP_ENV=production next build",
+    "up:template:dev": "docker-compose -f docker-compose.yml down template-dev --rmi all && docker-compose -f docker-compose.yml up --build -d template-dev",
+    "up:template:stage": "docker-compose -f docker-compose.yml down template-stage --rmi all && docker-compose -f docker-compose.yml up --build -d template-stage",
+    "up:template:prod": "docker-compose -f docker-compose.yml down template-prod --rmi all && docker-compose -f docker-compose.yml up --build -d template-prod",
+    "down:template:dev": "docker-compose -f docker-compose.yml down template-dev --rmi all",
+    "down:template:stage": "docker-compose -f docker-compose.yml down template-stage --rmi all",
+    "down:template:prod": "docker-compose -f docker-compose.yml down addcon-prod --rmi all",
+    "start": "next start",
+    "lint": "next lint --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/ui": "*",
+    "@tailwindcss/postcss": "^4.1.8",
+    "next": "^15.3.0",
+    "postcss": "^8.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.8"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.1",
+    "eslint": "^9.28.0",
+    "typescript": "5.8.2"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
